@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Recent Quakes: live New Zealand earthquakes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main>
+        <div id="map" aria-label="Map of recent New Zealand earthquakes"></div>
+
+        <aside>
+            <header>
+                <h1>Shaky Isles</h1>
+                <p id="status" role="status">Loading quakes…</p>
+                <div class="controls">
+                    <label>
+                        Shaking
+                        <select id="mmi">
+                            <option value="-1">All quakes</option>
+                            <option value="3" selected>Weak or stronger (MMI 3+)</option>
+                            <option value="4">Light or stronger (MMI 4+)</option>
+                        </select>
+                    </label>
+                    <button id="refresh" type="button">Refresh now</button>
+                </div>
+            </header>
+
+            <dl class="stats">
+                <div><dt>Quakes shown</dt><dd id="count">–</dd></div>
+                <div><dt>In last 24 hours</dt><dd id="day">–</dd></div>
+                <div><dt>Largest magnitude</dt><dd id="max">–</dd></div>
+                <div><dt>Median depth</dt><dd id="depth">–</dd></div>
+            </dl>
+
+            <h2>Magnitude spread</h2>
+            <div id="magBars" class="bars"></div>
+
+            <h2>Depth spread</h2>
+            <div id="depthBars" class="bars"></div>
+
+            <h2>Latest quakes</h2>
+            <ol id="list"></ol>
+
+            <footer>Data: GeoNet, CC BY 3.0 NZ. Up to 100 quakes from the past year.</footer>
+        </aside>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
